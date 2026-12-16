@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#cbdfe9">
+  <title>여의도 · 3D 디지털 트윈</title>
+  <link rel="icon" href="./mark.svg">
+  <script type="module" crossorigin src="./assets/index-DHbUUaoS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BO5KT28X.css">
+</head>
+<body>
+  <canvas id="view" aria-label="여의도 3D 지도"></canvas>
+  <div id="markers"></div>
+  <header class="panel search-box">
+    <button id="brand" title="여의도 전체 보기"><img src="./mark.svg" width="36" height="36" alt="">
+      <span><b>여의도</b><small>DIGITAL TWIN</small></span></button>
+    <span class="divider"></span>
+    <label class="search"><i data-lucide="search"></i><input placeholder="장소 및 건물 검색" aria-label="장소 및 건물 검색" id="query" type="search" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+  </header>
+  <section class="panel popup menu" id="results" hidden><div class="menu-title" id="results-title">주요 장소</div><div id="matches"></div></section>
+  <aside class="panel popup details" id="info" hidden>
+    <button class="x" data-close="info" title="정보 닫기"><i data-lucide="x"></i></button>
+    <div class="category" id="category"></div>
+    <h2 id="name"></h2><p id="about"></p>
+    <dl id="metrics"></dl>
+    <div class="actions"><button class="primary" id="focus"><i data-lucide="focus"></i>가까이 보기</button>
+    <button id="orbit"><i data-lucide="rotate-3d"></i><span>주변 회전</span></button></div>
+  </aside>
+  <div class="top-actions">
+    <button class="panel" id="weather" title="서울 현재 날씨"><span id="weather-icon"><i data-lucide="cloud"></i></span><b id="degrees">서울</b><span class="divider"></span><span id="clock"></span></button>
+    <button class="panel" id="layers" title="지도 레이어"><i data-lucide="layers-3"></i><span>레이어</span><i data-lucide="chevron-down"></i></button>
+    <button class="panel icon" id="help" title="사용 안내"><i data-lucide="circle-help"></i></button>
+  </div>
+  <section class="panel popup right-popup" id="layer-panel" hidden>
+    <h3>지도 레이어</h3>
+    <div class="tabs"><button id="material" class="chosen">기본 지도</button><button id="height">건물 높이</button></div>
+    <div class="checks">
+      <label><i data-lucide="map-pin"></i>장소 이름<input type="checkbox" id="labels" checked></label>
+      <label><i data-lucide="building-2"></i>건물<input type="checkbox" id="buildings" checked></label>
+      <label><i data-lucide="trees"></i>나무<input type="checkbox" id="trees" checked></label>
+      <label><i data-lucide="car-front"></i>차량·선박 모의 운행<input type="checkbox" id="traffic" checked></label>
+      <label><i data-lucide="map"></i>미니맵<input type="checkbox" id="locator" checked></label>
+    </div>
+  </section>
+  <section class="panel popup right-popup" id="weather-panel" hidden>
+    <h3>여의도 인근 날씨</h3><p id="weather-detail">기상 데이터를 불러오는 중입니다.</p>
+    <p class="note"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> 모델 추정값 · 15분 간격</p>
+    <button class="primary wide" id="sync-weather">현재 시각과 날씨 적용</button>
+  </section>
+  <nav class="controls" aria-label="지도 도구">
+    <button class="panel compass" id="north" title="북쪽을 위로"><b>N</b><svg viewBox="0 0 24 34"><path d="M12 1L21 22 12 17 3 22Z" fill="#ee5549"/><path d="M12 33L21 22 12 17 3 22Z" fill="#8b9aae"/></svg></button>
+    <div class="panel stack">
+      <button id="home" title="시작 위치로"><i data-lucide="house"></i></button>
+      <button id="plan" title="위에서 보기">2D</button>
+    </div>
+    <div class="panel stack">
+      <button id="in" title="확대"><i data-lucide="plus"></i></button>
+      <button id="out" title="축소"><i data-lucide="minus"></i></button>
+    </div>
+    <div class="panel stack">
+      <button id="ruler" title="거리 측정"><i data-lucide="ruler"></i></button>
+      <button id="capture" title="3D 화면 저장"><i data-lucide="camera"></i></button>
+      <button id="expand" title="전체 화면"><i data-lucide="maximize"></i></button>
+    </div>
+  </nav>
+  <div class="panel" id="legend" hidden><b>모델 높이</b><div class="ramp"></div><div><span>0</span><span>65</span><span>150</span><span>280 m+</span></div></div>
+  <div class="panel" id="measure" hidden>
+    <i data-lucide="ruler"></i><span id="length">지도에서 시작점을 선택하세요</span>
+    <button id="undo" title="마지막 지점 삭제"><i data-lucide="undo-2"></i></button>
+    <button id="end" title="거리 측정 끝내기"><i data-lucide="x"></i></button>
+  </div>
+  <div id="measure-drawing" hidden><svg><polyline></polyline></svg><div></div></div>
+  <div id="notice" role="status" hidden></div>
+  <div class="bottom-left">
+    <button class="minimap panel" id="minimap" title="미니맵에서 이동"><img src="./data/locator.webp" alt="여의도 위치도"><canvas id="cone" width="352" height="240"></canvas><span>N</span></button>
+    <div class="coords"><i data-lucide="locate-fixed"></i><span id="coordinates"></span></div>
+  </div>
+  <div class="panel timeline">
+    <button class="play" id="play" title="하루 재생"><i data-lucide="play"></i></button>
+    <label id="calendar" title="시뮬레이션 날짜 선택"><b id="time">14:30</b><span id="day"></span><input type="date" id="date" aria-label="시뮬레이션 날짜"></label>
+    <div class="scrub">
+      <div class="track"><div id="sunlight"></div></div>
+      <input type="range" id="slider" min="0" max="1439" step="1" value="870" aria-label="서울 시각">
+      <div class="ticks"><button data-time="0">00</button><button data-time="360">06</button><button data-time="720">12</button><button data-time="1080">18</button><button data-time="1439">24</button></div>
+    </div>
+    <button id="now" title="현재 서울 시각과 날씨에 동기화"><i data-lucide="clock-3"></i>현재</button>
+  </div>
+  <div class="footer">
+    <div id="scale"><span></span></div>
+    <div class="credit"><a href="https://github.com/midagedev/seoul-miniature" target="_blank" rel="noopener">서울 미니어처 by midagedev</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+  </div>
+  <dialog id="guide">
+    <button class="x" data-close="guide" title="닫기"><i data-lucide="x"></i></button>
+    <img src="./mark.svg" width="44" height="44" alt="">
+    <h2>여의도 디지털 트윈</h2>
+    <p>한강에서 바라본 여의도입니다. 건물을 선택하면 모델 높이와 중심 좌표를 확인할 수 있습니다.</p>
+    <dl>
+      <dt>이동</dt><dd>왼쪽 드래그 또는 방향키</dd>
+      <dt>회전·기울기</dt><dd>오른쪽 드래그 또는 Shift + 드래그</dd>
+      <dt>확대·축소</dt><dd>휠 또는 두 손가락 오므리기</dd>
+      <dt>터치 회전·기울기</dt><dd>두 손가락 돌리기·위아래 이동</dd>
+      <dt>거리 측정</dt><dd>자 도구로 지도 위 지점을 차례로 선택</dd>
+      <dt>검색 · 닫기</dt><dd>/ · Esc</dd>
+    </dl>
+    <p>하단 날짜와 시각을 바꾸면 햇빛과 그림자가 변합니다. ‘현재’를 누르면 서울 시각에 맞춰 구름량과 풍속을 반영합니다.</p>
+    <p class="note" id="sources">3D 장면과 경로는 <a href="https://github.com/midagedev/seoul-miniature/releases/tag/scenes-2026-11-12" target="_blank" rel="noopener">서울 미니어처 by midagedev</a>에서 가져와 합치고 최적화했습니다. 주변 건물과 지명은 <a href="https://download.geofabrik.de/asia/south-korea.html" target="_blank" rel="noopener">Geofabrik</a> 자료를 사용했습니다. © OpenStreetMap contributors · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. 건물 높이와 외관에는 추정이 포함됩니다. 교통과 조명은 모의 연출이며 거리와 좌표는 참고용입니다.</p>
+    <a class="licenses" href="./notices.txt" target="_blank" rel="noopener">데이터 출처 및 오픈소스 안내 ↗</a>
+  </dialog>
+  <div id="loading"><img src="./mark.svg" width="58" height="58" alt=""><b>여의도</b><span>3D 지도를 불러오는 중</span><div></div></div>
+</body>
+</html>
