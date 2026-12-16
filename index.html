@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#cbdfe9">
   <title>여의도 · 3D 디지털 트윈</title>
   <link rel="icon" href="./mark.svg">
-  <script type="module" crossorigin src="./assets/index-Cn2mPXA2.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DSZauIAU.css">
+  <script type="module" crossorigin src="./assets/index-C_pepcIB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CyxVyQRw.css">
 </head>
 <body>
   <canvas id="view" aria-label="여의도 3D 지도"></canvas>
@@ -35,6 +35,14 @@
   <section class="panel popup right-popup" id="layer-panel" hidden>
     <h3>지도 레이어</h3>
     <div class="tabs"><button id="material" class="chosen">기본 지도</button><button id="height">건물 높이</button></div>
+    <div class="render-title"><b id="render-label">렌더링 모드</b><span id="render-name" aria-live="polite"></span></div>
+    <div class="render-choices" role="group" aria-labelledby="render-label">
+      <button aria-keyshortcuts="1" aria-label="오리지널" title="1 · 오리지널"><i>1</i>원본</button>
+      <button aria-keyshortcuts="2" aria-label="건축 모형" title="2 · 건축 모형"><i>2</i>모형</button>
+      <button aria-keyshortcuts="3" aria-label="픽셀 아트" title="3 · 픽셀 아트"><i>3</i>픽셀</button>
+      <button aria-keyshortcuts="4" aria-label="Cel Shading" title="4 · Cel Shading"><i>4</i>셀</button>
+      <button aria-keyshortcuts="5" aria-label="Manga" title="5 · Manga"><i>5</i>만화</button>
+    </div>
     <div class="checks">
       <label><i data-lucide="map-pin"></i>장소 이름<input type="checkbox" id="labels" checked></label>
       <label><i data-lucide="building-2"></i>건물<input type="checkbox" id="buildings" checked></label>
@@ -46,10 +54,10 @@
   <section class="panel popup right-popup" id="weather-panel" hidden>
     <div class="climate-head"><h3 id="season-label">계절</h3><span id="season-date"></span></div>
     <div class="choices" role="group" aria-labelledby="season-label">
-      <button data-season="spring" aria-keyshortcuts="1" title="봄 (1)"><i data-lucide="flower-2"></i>봄</button>
-      <button data-season="summer" aria-keyshortcuts="2" title="여름 (2)"><i data-lucide="tree-deciduous"></i>여름</button>
-      <button data-season="autumn" aria-keyshortcuts="3" title="가을 (3)"><i data-lucide="leaf"></i>가을</button>
-      <button data-season="winter" aria-keyshortcuts="4" title="겨울 (4)"><i data-lucide="snowflake"></i>겨울</button>
+      <button data-season="spring"><i data-lucide="flower-2"></i>봄</button>
+      <button data-season="summer"><i data-lucide="tree-deciduous"></i>여름</button>
+      <button data-season="autumn"><i data-lucide="leaf"></i>가을</button>
+      <button data-season="winter"><i data-lucide="snowflake"></i>겨울</button>
     </div>
     <div class="climate-head"><h3 id="weather-label">날씨</h3><span id="mode"></span></div>
     <div class="choices" role="group" aria-labelledby="weather-label">
@@ -116,7 +124,7 @@
       <dt>확대·축소</dt><dd>휠 또는 두 손가락 오므리기</dd>
       <dt>터치 회전·기울기</dt><dd>두 손가락 돌리기·위아래 이동</dd>
       <dt>거리 측정</dt><dd>자 도구로 지도 위 지점을 차례로 선택</dd>
-      <dt>계절 전환</dt><dd>1 봄 · 2 여름 · 3 가을 · 4 겨울</dd>
+      <dt>렌더링 모드</dt><dd>1 오리지널 · 2 건축 모형 · 3 픽셀 아트 · 4 Cel Shading · 5 Manga</dd>
       <dt>검색 · 닫기</dt><dd>/ · Esc</dd>
     </dl>
     <p>오른쪽 위 날씨 아이콘에서 계절과 날씨를 조합하세요. 계절을 선택하면 날짜와 나무가 바뀝니다. 하단에서 날짜와 시각을 조절하거나 ‘현재’를 눌러 서울 시각과 날씨로 돌아갈 수 있습니다.</p>
